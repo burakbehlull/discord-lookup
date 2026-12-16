@@ -10,16 +10,16 @@
     <div class="absolute top-20 left-10 w-72 h-72 bg-discord-blurple/20 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
 
-    <div class="relative z-10 flex flex-col items-center justify-start min-h-screen pt-32 pb-16 px-4">
+    <div class="relative z-10 flex flex-col items-center justify-start min-h-screen pt-24 sm:pt-32 pb-8 sm:pb-16 px-4">
       <!-- Başlık -->
-      <div class="text-center mb-12 animate-fade-in">
-        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+      <div class="text-center mb-8 sm:mb-12 animate-fade-in">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 sm:mb-6 leading-tight">
           <span class="bg-clip-text text-transparent bg-gradient-to-r from-discord-blurple via-purple-500 to-discord-fuchsia animate-gradient">
             DISCORD LOOKUP
           </span>
         </h1>
         
-        <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium">
+        <p class="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium px-4">
           Kullanıcı bilgilerini anında keşfet
         </p>
       </div>
