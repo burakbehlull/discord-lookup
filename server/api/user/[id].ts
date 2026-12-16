@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BADGE_ICONS: Record<number, { name: string; icon: string; iconType: "svg" | "emoji"; color: string }> = {
+const BADGE_ICONS: Record<number, { name: string; icon: string; iconType: "svg" | "emoji" | "png"; color: string }> = {
   1: {
     name: "Discord Staff",
     icon: "👑",
@@ -82,24 +82,24 @@ const BADGE_ICONS: Record<number, { name: string; icon: string; iconType: "svg" 
 };
 
 const NITRO_TYPES = [
-  { level: 0, name: "Yok", icon: null, iconType: null as null | "svg" | "emoji" },
+  { level: 0, name: "Yok", icon: null, iconType: null as null | "svg" | "png" },
   {
     level: 1,
     name: "Nitro Basic",
     icon: "/icons/discordnitro.svg",
-    iconType: "svg" as "svg" | "emoji",
+    iconType: "svg" as "svg" | "png",
   },
   {
     level: 2,
-    name: "Nitro Boost",
-    icon: "/icons/discordbooster.svg",
-    iconType: "svg" as "svg" | "emoji",
+    name: "Nitro",
+    icon: "/icons/discordnitro.svg",
+    iconType: "svg" as "svg" | "png",
   },
   {
     level: 3,
     name: "Nitro Basic",
     icon: "/icons/discordnitro.svg",
-    iconType: "svg" as "svg" | "emoji",
+    iconType: "svg" as "svg" | "png",
   },
 ];
 
@@ -116,7 +116,7 @@ export default defineEventHandler(async (event) => {
 
     const user = res.data;
     const flags = user.public_flags ?? 0;
-    const badges: Array<{ id: number; name: string; icon: string; iconType: "svg" | "emoji"; color: string }> = [];
+    const badges: Array<{ id: number; name: string; icon: string; iconType: "svg" | "emoji" | "png"; color: string }> = [];
 
     for (const [flag, badge] of Object.entries(BADGE_ICONS)) {
       if (flags & Number(flag)) {
@@ -128,6 +128,18 @@ export default defineEventHandler(async (event) => {
 
     const premium_type = user.premium_type || 0;
     const nitroRaw = NITRO_TYPES[premium_type] || NITRO_TYPES[0];
+    
+    // Nitro badge'i badges array'ine ekle (eğer Nitro varsa)
+    if (premium_type > 0 && nitroRaw.icon) {
+      badges.push({
+        id: 999998, // Özel ID (Nitro için)
+        name: nitroRaw.name,
+        icon: nitroRaw.icon,
+        iconType: nitroRaw.iconType as "svg" | "emoji" | "png",
+        color: "#FF73FA",
+      });
+    }
+
     const nitro = {
       level: nitroRaw.level,
       name: nitroRaw.name,
@@ -146,6 +158,15 @@ export default defineEventHandler(async (event) => {
         guild_id: user.clan.guild_identity?.guild_id || null,
       };
     }
+
+    // Debug: Log badges and nitro info
+    console.log('=== BADGE DEBUG ===');
+    console.log('User ID:', user.id);
+    console.log('Premium Type:', user.premium_type);
+    console.log('Premium Guild Since:', user.premium_guild_since);
+    console.log('Badges Array:', JSON.stringify(badges, null, 2));
+    console.log('Nitro:', JSON.stringify(nitro, null, 2));
+    console.log('==================');
 
     return {
       id: user.id,
@@ -176,6 +197,8 @@ export default defineEventHandler(async (event) => {
       public_flags: flags,
       badges,
       premium_type,
+      premium_since: user.premium_since || null,
+      premium_guild_since: null, // User API'den gelmez, guild member endpoint gerekir
       nitro,
       clan,
       createdAt: createdAt.toISOString(),

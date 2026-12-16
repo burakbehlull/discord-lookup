@@ -1,92 +1,152 @@
 <template>
-  <div class="min-h-screen bg-base-200 relative overflow-hidden">
-    <!-- Arka Plan Deseni -->
-    
+  <div class="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-discord-darkest dark:via-discord-darker dark:to-discord-dark relative overflow-hidden transition-colors duration-500">
+    <!-- Animated Background Pattern -->
+    <div class="absolute inset-0 opacity-30 dark:opacity-10">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(88,101,242,0.1),transparent_50%)]"></div>
+      <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, rgba(88,101,242,0.15) 1px, transparent 0); background-size: 50px 50px;"></div>
+    </div>
 
-    <div class="relative z-10 flex flex-col items-center justify-start min-h-screen py-16 px-4">
-      <!-- Logo + Başlık -->
-      <div class="text-center mb-8 animate-fade-in">
-        <div class="flex items-center justify-center gap-2 mb-6">
-         
-          <span class="font-mono text-sm font-semibold tracking-[0.2em] text-gray-500 dark:text-gray-400">
-            github.com/burakbehlull
+    <!-- Floating Orbs -->
+    <div class="absolute top-20 left-10 w-72 h-72 bg-discord-blurple/20 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+
+    <div class="relative z-10 flex flex-col items-center justify-start min-h-screen pt-32 pb-16 px-4">
+      <!-- Başlık -->
+      <div class="text-center mb-12 animate-fade-in">
+        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-discord-blurple via-purple-500 to-discord-fuchsia animate-gradient">
+            DISCORD LOOKUP
           </span>
-        </div>
-
-        <h1 class="text-2xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4 leading-tight">
-          DISCORD LOOKUP
         </h1>
+        
+        <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium">
+          Kullanıcı bilgilerini anında keşfet
+        </p>
       </div>
 
       <!-- Arama Inputu -->
-      <div class="w-full max-w-2xl mb-6 animate-slide-up">
-        <div class="relative group">
-          <div class="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl opacity-0 group-hover:opacity-50 blur transition-opacity duration-300"></div>
-          <div class="relative flex items-center bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
-            <div class="flex items-center pl-5 pr-3 py-4 border-r border-gray-100 dark:border-gray-700">
-              <span class="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-700 text-xs font-bold text-gray-500 dark:text-gray-300 tracking-wider">
+      <div class="w-full max-w-2xl mb-8 animate-slide-up">
+        <Card variant="glass" padding="none" class="overflow-hidden hover:shadow-glow-lg transition-all duration-300 backdrop-blur-xl border-2 border-white/20 dark:border-white/10">
+          <div class="relative flex items-center bg-white/60 dark:bg-discord-dark/60">
+            <div class="flex items-center pl-6 pr-4 py-5 border-r-2 border-discord-blurple/20">
+              <span class="px-3 py-1.5 rounded-lg bg-gradient-to-br from-discord-blurple to-purple-600 text-xs font-bold text-white tracking-wider shadow-lg">
                 ID
               </span>
             </div>
             <input
               v-model="userId"
               type="text"
-              placeholder="Kullanıcı ID girin..."
-              class="flex-1 px-4 py-4 bg-transparent text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none text-base"
+              placeholder="Kullanıcı ID girin... (örn: 123456789)"
+              class="flex-1 px-5 py-5 bg-transparent text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none text-base font-medium"
               @keyup.enter="lookupUser"
             />
-            <button
-              class="flex items-center gap-2 mr-2 px-3 py-2 rounded-xl text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
-              @click="pasteFromClipboard"
-              title="Panodan Yapıştır"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-              </svg>
-            </button>
-            <button
-              @click="lookupUser"
+            <Button
+              variant="primary"
+              size="lg"
+              :loading="loading"
               :disabled="loading || !userId.trim()"
-              class="m-2 p-3.5 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl disabled:shadow-none"
+              @click="lookupUser"
+              class="m-2 shadow-glow"
             >
-              <svg v-if="!loading" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="19" x2="12" y2="5"/>
-                <polyline points="5 12 12 5 19 12"/>
+              <svg v-if="!loading" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
               </svg>
-              <svg v-else class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
-              </svg>
-            </button>
+              <span v-if="!loading" class="ml-2 font-semibold">Ara</span>
+            </Button>
+          </div>
+        </Card>
+
+        <!-- Quick Tips -->
+        <div class="mt-4 flex items-center justify-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/50 dark:bg-discord-dark/50 backdrop-blur-sm">
+            <kbd class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 font-mono text-xs">Enter</kbd>
+            <span>Ara</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/50 dark:bg-discord-dark/50 backdrop-blur-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span>Hızlı ve Güvenli</span>
           </div>
         </div>
       </div>
 
       <!-- Açıklama -->
-      <p v-if="!user && !loading" class="text-sm text-gray-500 dark:text-gray-400 text-center mb-8 animate-fade-in">
-        Kullanıcı ID ile <span class="font-medium text-gray-700 dark:text-gray-300 underline decoration-dotted">profil, rozet ve etkinlik işaretlerine</span> anında ulaşın — giriş veya bot tokeni gerekmez.
-      </p>
+      <div v-if="!user && !loading" class="max-w-3xl mx-auto mb-12 animate-fade-in">
+        <Card variant="glass" padding="lg" class="text-center backdrop-blur-xl">
+          <div class="flex items-start justify-center gap-3 mb-4">
+            <div class="p-3 rounded-xl bg-discord-blurple/10 text-discord-blurple">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="flex-1 text-left">
+              <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                Nasıl Kullanılır?
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                Discord kullanıcı ID'sini yukarıdaki alana girin ve anında <span class="font-semibold text-discord-blurple">profil bilgileri, rozetler, sunucular</span> ve daha fazlasını görün. Giriş yapmaya veya bot token'a gerek yok!
+              </p>
+            </div>
+          </div>
+        </Card>
+      </div>
 
       <!-- Hata -->
-      <div
+      <Card
         v-if="error"
-        class="w-full max-w-2xl p-4 rounded-2xl bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-500/20 text-red-600 dark:text-red-400 text-center mb-8 animate-shake"
+        variant="glass"
+        padding="lg"
+        class="w-full max-w-2xl mb-8 animate-shake backdrop-blur-xl border-2 border-discord-red/30 bg-discord-red/5"
       >
-        <div class="flex items-center justify-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="12" y1="8" x2="12" y2="12"/>
-            <line x1="12" y1="16" x2="12.01" y2="16"/>
-          </svg>
-          <span class="font-medium">{{ error }}</span>
+        <div class="flex items-center gap-4">
+          <div class="flex-shrink-0 p-3 rounded-xl bg-discord-red/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-discord-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-bold text-discord-red mb-1">Hata Oluştu</h3>
+            <p class="text-sm text-gray-700 dark:text-gray-300">{{ error }}</p>
+          </div>
+          <Button variant="ghost" size="sm" @click="error = ''">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </Button>
         </div>
-      </div>
+      </Card>
 
       <!-- Yükleniyor -->
-      <div v-if="loading && !error" class="flex flex-col items-center gap-4 py-16 animate-pulse">
-        <div class="w-16 h-16 rounded-full border-4 border-gray-200 dark:border-gray-700 border-t-gray-900 dark:border-t-white animate-spin"></div>
-        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Kullanıcı bilgileri alınıyor...</p>
-      </div>
+      <Card
+        v-if="loading && !error"
+        variant="glass"
+        padding="lg"
+        class="backdrop-blur-xl animate-pulse-slow"
+      >
+        <div class="flex flex-col items-center gap-6 py-12">
+          <div class="relative">
+            <div class="w-20 h-20 rounded-full border-4 border-discord-blurple/20 border-t-discord-blurple animate-spin"></div>
+            <div class="absolute inset-0 w-20 h-20 rounded-full bg-discord-blurple/10 blur-xl"></div>
+          </div>
+          <div class="text-center">
+            <p class="text-gray-900 dark:text-white text-lg font-semibold mb-2">
+              Kullanıcı bilgileri alınıyor...
+            </p>
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              Bu birkaç saniye sürebilir
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <Skeleton variant="rounded" width="80px" height="30px" />
+            <Skeleton variant="rounded" width="80px" height="30px" />
+            <Skeleton variant="rounded" width="80px" height="30px" />
+          </div>
+        </div>
+      </Card>
 
       <!-- Profil Kartı -->
       <div
@@ -102,14 +162,18 @@
 <script setup lang="ts">
 import axios from "axios";
 import { ref, onMounted } from "vue";
-
+import Card from "../components/ui/Card.vue";
+import Button from "../components/ui/Button.vue";
+import Badge from "../components/ui/Badge.vue";
+import Skeleton from "../components/ui/Skeleton.vue";
+import ThemeToggle from "../components/ThemeToggle.vue";
 import UserProfileCard from "../components/UserProfileCard.vue";
 
 interface Badge {
   id: number;
   name: string;
   icon: string;
-  iconType: "svg" | "emoji";
+  iconType: "svg" | "emoji" | "png";
   color: string;
 }
 
@@ -117,7 +181,7 @@ interface Nitro {
   level: number;
   name: string;
   icon: string | null;
-  iconType: "svg" | "emoji" | null;
+  iconType: "svg" | "emoji" | "png" | null;
   subscription: boolean;
 }
 
@@ -148,6 +212,8 @@ interface UserData {
   badges: Badge[];
   nitro: Nitro;
   clan: Clan | null;
+  premium_since?: string | null;
+  premium_guild_since?: string | null;
   createdAt: string;
   createdAtTimestamp: number;
 }

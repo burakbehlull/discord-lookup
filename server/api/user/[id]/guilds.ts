@@ -81,6 +81,7 @@ export default defineEventHandler(async (event) => {
                 accent_color: accent,
                 owner: (memberRes.data.user?.id === guild.owner_id) || guild.owner,
                 features: guild.features || [],
+                premium_since: memberRes.data.premium_since || null, // Server boost tarihi
               };
 
               return guildWithStats;
