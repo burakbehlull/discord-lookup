@@ -121,7 +121,7 @@
           
           <!-- GitHub -->
           <a
-            href="https://github.com/yourusername/discord-lookup"
+            href="https://github.com/burakbehlull/discord-lookup"
             target="_blank"
             rel="noopener noreferrer"
             class="flex items-center justify-center w-8 h-8 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-all duration-200"
