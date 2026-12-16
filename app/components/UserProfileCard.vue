@@ -52,7 +52,7 @@
           <p class="text-lg text-gray-500 dark:text-gray-400 mb-4">
             @{{ user.username }}<span v-if="user.discriminator !== '0'">#{{ user.discriminator }}</span>
           </p>
-          <UserBadges :badges="user.badges" :nitro="user.nitro" />
+          <UserBadges :badges="allBadges" :nitro="user.nitro" />
         </div>
       </div>
 
@@ -336,7 +336,7 @@ interface Badge {
   id: number;
   name: string;
   icon: string;
-  iconType: "svg" | "emoji";
+  iconType: "svg" | "emoji" | "png";
   color: string;
 }
 
@@ -344,7 +344,7 @@ interface Nitro {
   level: number;
   name: string;
   icon: string | null;
-  iconType: "svg" | "emoji" | null;
+  iconType: "svg" | "emoji" | "png" | null;
   subscription: boolean;
 }
 
@@ -389,6 +389,8 @@ interface UserData {
   badges: Badge[];
   nitro: Nitro;
   clan: Clan | null;
+  premium_since?: string | null;
+  premium_guild_since?: string | null;
   createdAt: string;
   createdAtTimestamp: number;
 }
@@ -403,6 +405,30 @@ defineEmits(["close"]);
 const copiedId = ref(false);
 
 const nameplateBanner = computed(() => props.user.banner_gif || props.user.banner);
+
+// Server Booster badge hesaplama
+const allBadges = computed(() => {
+  const badges = [...props.user.badges];
+  
+  // Eğer kullanıcı herhangi bir sunucuyu boost ediyorsa badge ekle
+  if (props.guilds && props.guilds.length > 0) {
+    const boostGuild = props.guilds.find((g: any) => g.premium_since);
+    if (boostGuild) {
+      const boostDate = new Date(boostGuild.premium_since);
+      const months = Math.floor((Date.now() - boostDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
+      
+      badges.push({
+        id: 999999,
+        name: `Server Booster (${months} ay)`,
+        icon: "/icons/discordbooster.svg",
+        iconType: "svg" as "svg" | "emoji" | "png",
+        color: "#FF73FA",
+      });
+    }
+  }
+  
+  return badges;
+});
 
 function adjustHex(hex: string, percent: number): string {
   if (!hex) return "#333333";

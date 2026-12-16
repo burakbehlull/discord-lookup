@@ -1,1 +1,1 @@
-# Discord Look Up V2
+# Discord Lookup V2
