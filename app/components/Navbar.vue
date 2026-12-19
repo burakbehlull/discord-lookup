@@ -111,6 +111,29 @@
                     </svg>
                   </a>
 
+                  <!-- Public Bot -->
+                  <a
+                    href="https://miguelitybot.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-all duration-200 group/item"
+                  >
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform">
+                      <span class="text-lg">🛡️</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-gray-900 dark:text-white group-hover/item:text-discord-blurple transition-colors truncate">
+                        Public Bot
+                      </div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
+                        Mod, Guard & Economy
+                      </div>
+                    </div>
+                    <svg class="w-4 h-4 text-gray-400 opacity-0 group-hover/item:opacity-100 transition-opacity flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                  </a>
+
                   <div class="h-px bg-gray-200 dark:bg-gray-800 my-2"></div>
                   
                   <NuxtLink
@@ -200,6 +223,20 @@
               <div class="flex-1">
                 <div class="font-bold text-gray-900 dark:text-white">Discord NextGen</div>
                 <div class="text-xs text-gray-500 dark:text-gray-400">Bot framework</div>
+              </div>
+            </a>
+
+            <!-- Public Bot -->
+            <a
+              href="https://miguelitybot.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-all duration-200"
+            >
+              <span class="text-xl">🛡️</span>
+              <div class="flex-1">
+                <div class="font-bold text-gray-900 dark:text-white">Public Bot</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Mod, Guard & Economy</div>
               </div>
             </a>
 

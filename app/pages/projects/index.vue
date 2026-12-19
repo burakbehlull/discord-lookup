@@ -167,6 +167,57 @@
             </div>
           </div>
         </a>
+
+        <!-- Public Bot -->
+        <a
+          href="https://miguelitybot.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group relative rounded-3xl overflow-hidden backdrop-blur-xl bg-white/50 dark:bg-gray-900/50 border border-gray-200/50 dark:border-gray-700/50 hover:border-green-500/50 transition-all duration-300 hover:scale-105 hover:shadow-glow-lg"
+        >
+          <div class="relative h-48 bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(34,197,94,0.3),transparent_70%)]"></div>
+            <span class="text-7xl relative z-10 group-hover:scale-110 transition-transform duration-300">🛡️</span>
+            
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-green-500/20 backdrop-blur-sm border border-green-500/30">
+              <span class="text-xs font-semibold text-green-600 dark:text-green-400">Active</span>
+            </div>
+            
+            <div class="absolute top-4 left-4 w-8 h-8 rounded-lg bg-white/90 dark:bg-gray-900/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <svg class="w-4 h-4 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-green-600 transition-colors">
+              Public Bot (Mod, Guard)
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+              The most powerful bot ecosystem for your Discord server. Economy, games, and complete security.
+            </p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 rounded-lg bg-green-500/10 text-xs font-medium text-green-600 dark:text-green-400">
+                Moderation
+              </span>
+              <span class="px-2 py-1 rounded-lg bg-emerald-500/10 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                Security
+              </span>
+              <span class="px-2 py-1 rounded-lg bg-teal-500/10 text-xs font-medium text-teal-600 dark:text-teal-400">
+                Economy
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 text-sm font-medium text-green-600 group-hover:gap-3 transition-all">
+              <span>Visit Site</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
   </div>
