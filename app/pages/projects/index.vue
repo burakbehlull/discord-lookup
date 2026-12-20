@@ -192,7 +192,7 @@
 
           <div class="p-6">
             <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-green-600 transition-colors">
-              Public Bot (Mod, Guard)
+              Miguelity: Public Bot (Mod, Guard)
             </h3>
             <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
               The most powerful bot ecosystem for your Discord server. Economy, games, and complete security.

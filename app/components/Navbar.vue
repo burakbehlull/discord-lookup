@@ -221,7 +221,7 @@
             >
               <span class="text-xl">🤖</span>
               <div class="flex-1">
-                <div class="font-bold text-gray-900 dark:text-white">Discord NextGen</div>
+                <div class="font-bold text-gray-900 dark:text-white">Discord Nextgen</div>
                 <div class="text-xs text-gray-500 dark:text-gray-400">Bot framework</div>
               </div>
             </a>
@@ -235,8 +235,8 @@
             >
               <span class="text-xl">🛡️</span>
               <div class="flex-1">
-                <div class="font-bold text-gray-900 dark:text-white">Public Bot</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400">Mod, Guard & Economy</div>
+                <div class="font-bold text-gray-900 dark:text-white">Miguelity Bot</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Public Bot; Mod, Guard & Economy</div>
               </div>
             </a>
 
