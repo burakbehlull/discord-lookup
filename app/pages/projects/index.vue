@@ -218,6 +218,57 @@
             </div>
           </div>
         </a>
+
+        <!-- Discord Data Studio -->
+        <a
+          href="https://github.com/Paradox-Force/discord-data-studio/releases/download/v1.7.7/Discord.Data.Studio_1.7.7_x64-portable.exe"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group relative rounded-3xl overflow-hidden backdrop-blur-xl bg-white/50 dark:bg-gray-900/50 border border-gray-200/50 dark:border-gray-700/50 hover:border-indigo-500/50 transition-all duration-300 hover:scale-105 hover:shadow-glow-lg"
+        >
+          <div class="relative h-48 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.3),transparent_70%)]"></div>
+            <span class="text-7xl relative z-10 group-hover:scale-110 transition-transform duration-300">📊</span>
+            
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-indigo-500/20 backdrop-blur-sm border border-indigo-500/30">
+              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Download</span>
+            </div>
+            
+            <div class="absolute top-4 left-4 w-8 h-8 rounded-lg bg-white/90 dark:bg-gray-900/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <svg class="w-4 h-4 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-indigo-600 transition-colors">
+              Discord Data Studio
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+              Powerful desktop app to analyze, back up, and manage your Discord data with advanced tools.
+            </p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 rounded-lg bg-indigo-500/10 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                Desktop App
+              </span>
+              <span class="px-2 py-1 rounded-lg bg-violet-500/10 text-xs font-medium text-violet-600 dark:text-violet-400">
+                Data Analysis
+              </span>
+              <span class="px-2 py-1 rounded-lg bg-purple-500/10 text-xs font-medium text-purple-600 dark:text-purple-400">
+                Backup
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 text-sm font-medium text-indigo-600 group-hover:gap-3 transition-all">
+              <span>Download v1.7.7</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
   </div>
