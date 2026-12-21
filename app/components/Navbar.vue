@@ -134,6 +134,29 @@
                     </svg>
                   </a>
 
+                  <!-- Discord Data Studio -->
+                  <a
+                    href="https://github.com/Paradox-Force/discord-data-studio/releases/download/v1.7.7/Discord.Data.Studio_1.7.7_x64-portable.exe"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-all duration-200 group/item"
+                  >
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform">
+                      <span class="text-lg">📊</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-gray-900 dark:text-white group-hover/item:text-discord-blurple transition-colors truncate">
+                        Data Studio
+                      </div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
+                        Analyze & backup Discord data
+                      </div>
+                    </div>
+                    <svg class="w-4 h-4 text-gray-400 opacity-0 group-hover/item:opacity-100 transition-opacity flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                  </a>
+
                   <div class="h-px bg-gray-200 dark:bg-gray-800 my-2"></div>
                   
                   <NuxtLink
@@ -221,7 +244,7 @@
             >
               <span class="text-xl">🤖</span>
               <div class="flex-1">
-                <div class="font-bold text-gray-900 dark:text-white">Discord NextGen</div>
+                <div class="font-bold text-gray-900 dark:text-white">Discord Nextgen</div>
                 <div class="text-xs text-gray-500 dark:text-gray-400">Bot framework</div>
               </div>
             </a>
@@ -237,6 +260,20 @@
               <div class="flex-1">
                 <div class="font-bold text-gray-900 dark:text-white">Public Bot</div>
                 <div class="text-xs text-gray-500 dark:text-gray-400">Mod, Guard & Economy</div>
+              </div>
+            </a>
+
+            <!-- Discord Data Studio -->
+            <a
+              href="https://github.com/Paradox-Force/discord-data-studio/releases/download/v1.7.7/Discord.Data.Studio_1.7.7_x64-portable.exe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-all duration-200"
+            >
+              <span class="text-xl">📊</span>
+              <div class="flex-1">
+                <div class="font-bold text-gray-900 dark:text-white">Discord Data Studio</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Analyze & backup</div>
               </div>
             </a>
 
