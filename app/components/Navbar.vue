@@ -136,7 +136,7 @@
 
                   <!-- Discord Data Studio -->
                   <a
-                    href="https://github.com/Paradox-Force/discord-data-studio/releases/download/v1.7.7/Discord.Data.Studio_1.7.7_x64-portable.exe"
+                    :href="ddsDownloadLink"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-all duration-200 group/item"
@@ -181,7 +181,7 @@
           
           <!-- GitHub -->
           <a
-            href="https://github.com/yourusername/discord-lookup"
+            href="https://github.com/burakbehlull/discord-lookup"
             target="_blank"
             rel="noopener noreferrer"
             class="flex items-center justify-center w-9 h-9 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-all duration-200"
@@ -265,7 +265,7 @@
 
             <!-- Discord Data Studio -->
             <a
-              href="https://github.com/Paradox-Force/discord-data-studio/releases/download/v1.7.7/Discord.Data.Studio_1.7.7_x64-portable.exe"
+              :href="ddsDownloadLink"
               target="_blank"
               rel="noopener noreferrer"
               class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-all duration-200"
@@ -299,6 +299,9 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import ThemeToggle from './ThemeToggle.vue';
+
+const config = useRuntimeConfig();
+const ddsDownloadLink = computed(() => config.public.ddsDownloadLink);
 
 const showDropdown = ref(false);
 const mobileMenuOpen = ref(false);

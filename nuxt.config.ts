@@ -14,5 +14,8 @@ export default defineNuxtConfig({
   
   runtimeConfig: {
     discordToken: process.env.DISCORD_BOT_TOKEN,
+    public: {
+      ddsDownloadLink: process.env.DDS_DOWNLOAD_LINK,
+    }
   },
 })

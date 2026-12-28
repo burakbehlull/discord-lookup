@@ -221,7 +221,7 @@
 
         <!-- Discord Data Studio -->
         <a
-          href="https://github.com/Paradox-Force/discord-data-studio/releases/download/v1.7.7/Discord.Data.Studio_1.7.7_x64-portable.exe"
+          :href="ddsDownloadLink"
           target="_blank"
           rel="noopener noreferrer"
           class="group relative rounded-3xl overflow-hidden backdrop-blur-xl bg-white/50 dark:bg-gray-900/50 border border-gray-200/50 dark:border-gray-700/50 hover:border-indigo-500/50 transition-all duration-300 hover:scale-105 hover:shadow-glow-lg"
@@ -262,7 +262,7 @@
             </div>
 
             <div class="flex items-center gap-2 text-sm font-medium text-indigo-600 group-hover:gap-3 transition-all">
-              <span>Download v1.7.7</span>
+              <span>Download v1.8.0</span>
               <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
               </svg>
@@ -275,6 +275,9 @@
 </template>
 
 <script setup lang="ts">
+const config = useRuntimeConfig();
+const ddsDownloadLink = computed(() => config.public.ddsDownloadLink);
+
 // SEO
 useHead({
   title: 'Projelerimiz - Discord Lookup',
